@@ -1,5 +1,5 @@
 // Offline start pro lit: nejdřív síť (ať je vždy nová verze), při výpadku to, co se uložilo při posledním načtení.
-const V = "lit-v1", BASE = new URL("./", self.location).pathname;
+const V = "lit-v2", BASE = new URL("./", self.location).pathname;
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
