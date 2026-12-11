@@ -1,0 +1,23 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Škola</title>
+<style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px;box-sizing:border-box;background:#0f0a1f;color:#f1ecff}
+form{display:grid;gap:8px;max-width:320px;width:100%}input,button{font:inherit;padding:10px;border-radius:8px;border:2px solid #352a57;background:#1b1233;color:inherit}button{cursor:pointer;font-weight:600}#e{color:#ff5c70;min-height:1.2em}</style></head>
+<body><form id="f"><label for="p">Heslo</label><input id="p" type="password" autofocus autocomplete="current-password">
+<button>Vstoupit</button><div id="e" role="alert"></div></form>
+<script>
+(() => {
+const S="vcyS5j/EhKCtw8HsTAbRzw==",I="fodvGVoIKYTT4MIT",C="Ljm9xgvpzP9u9NDbhetTZS/m61yGqv2EnfbtqswSw6phYYwDipnrxYXGAeslPzxogQJ6u91hjBs9+2pxvU2sreF7mNXTEVveVf8kmKw6obSgySTZ0OaKmK8n5tNatl9grHzGpzIEcG9dDQWcq3TTLRsnf5+M78yob9KQcKgyrHTq7GGeZxqKdkwKRdiRrmbCMrpjFmYAqFB8VLqzPBdoT6a03zBv4hD/q0TpD/blcCDqoAjS6CKjWo3Rqpugrmsk4XuZyHRsjDL14W9ePlwL++DJIYmVSta2e5bSfUm0jW88cLZpYv+uHevJu8fcl2qaihR9vr7BMwFwvQPZCVC2vlahtYe/Z47/+kj1celglCY1ytUfkOMOIUS3Og1jQdHT6tQCS6GDvl+DIBQKl4/dncsTIn9B2WynFQ1O2kbiZ1cdm1Ra2Y1sG813Oiu30LIKy1z36K5oK5ot1hpD1Rsx2/28mpIw77+S7pmsbY1oUv8TESFKIki9nHolD9UOBwKOLVEoDZa13Y8l8u4wuAVWr9OXw9EBbHb6E6JHMm72woyG7UxQrpSkFEY6z7LXLp0eM7ezXj41n6iMApFIoiFb7lDTqQI+j1rjS7Fw4ztl11UGX9BQhpc1AyvudJeLtxrrtNkeSXqvbW4SGH6criX12O/mcCJXiIw5k3eqhE3LwOchOzynbVbijgGct44qFmD08z9lI5nMuXunjPb9XudAfiNoKRBtWf1Ir5pC8tzSY4BDxqPWDxXUTtajQeK2FQRlsAnyDhjdpa2xTv4P3NfLADY9SlNpFcxmICOit2kwd30ZV81snR+BLifNYU/WsOlTN9sHjd+R6CZp3s5qxoQWIPNEQPzuue6KpMlTQ5tVU0Gc0AiaB0kETpjphicxOQe/WQPttOuy7IoMytTTZuyoeWth1s+Lrrbc8H6XLZNIAWm8DVDQIg8mi4o+RGbtACn2yWouOrKAc6favkEfS0JruBGR6z9/5qYBoj9DjOlFQwT+1i0wbFrlJ1oHfxIDBl+hB4ro0BiJSAPAa4R+D+6YMkfe9oc2YlOjJrXLWczuD7AJqMsU/Nm18RZMzI9yr2RfIaKgCxd2",K="heslo-host-tobias",u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const form=document.getElementById("f"),inp=document.getElementById("p"),err=document.getElementById("e");
+if(new Date().toLocaleDateString("sv-SE")>"2027-03-21"){try{localStorage.removeItem(K)}catch(_){}form.textContent="Odkaz už neplatí.";return}
+async function open_(pw){
+  const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(S),iterations:300000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(I)},key,u(C)));
+  try{localStorage.setItem(K,pw)}catch(_){}
+  try{sessionStorage.setItem("mm_ok","1")}catch(_){}   // Linky učení mají vlastní zámek, po hesle hosta ho přeskočit
+  document.open();document.write(html);document.close();
+}
+form.onsubmit=e=>{e.preventDefault();err.textContent="Ověřuju…";open_(inp.value.trim()).catch(()=>err.textContent="Špatné heslo")};
+try{const s=localStorage.getItem(K);if(s)open_(s).catch(()=>localStorage.removeItem(K))}catch(_){}
+})();
+</script></body></html>
